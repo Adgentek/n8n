@@ -17,6 +17,6 @@ Nothing yet. List each change here when it lands.
 ## Working in the fork
 
 - `master` tracks upstream plus our changes. Work on a branch and open a PR.
-- `.github/workflows/` holds only our `ci.yml`. Upstream's workflows were removed because they need n8n's own infrastructure. After merging upstream, remove any that come back: `git rm -r --cached .github/workflows` then restore `ci.yml` from our last commit.
+- `.github/workflows/` holds only our `ci.yml`, a self-contained secret scan of the commits a PR or push adds. It does not call our shared reusable workflows, because this repo is public and cannot use a private repo's. Upstream's workflows were removed because they need n8n's own infrastructure. After merging upstream, remove any that come back: `git rm -r --cached .github/workflows` then restore `ci.yml` from our last commit.
 - To take upstream changes: `git remote add upstream https://github.com/n8n-io/n8n.git`, `git fetch upstream master`, merge on a branch, then open a PR.
 - This repository is public. Never commit credentials, hostnames or anything internal.
